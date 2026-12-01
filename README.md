@@ -401,7 +401,7 @@ make test                         # Offline unit tests, bounded parallel jobs
 make test-arc test-orc             # ACP lifecycle under both memory managers
 make integration-test             # Real git/HTTP and all ACP integrations, including Hermes
 make integration-test-codex        # One real ACP backend (also claude / grok)
-make integration-test-hermes       # System Hermes, Switchyard auto-kev, and real MCP
+make integration-test-hermes       # System Hermes, Switchyard local-max, and real MCP
 make e2e-test                      # Real spec-to-merge workflow for each backend
 make e2e-test-grok                 # One full workflow (also codex / claude)
 ```
@@ -417,7 +417,7 @@ isolation, and shutdown. Results are retained under `.build/test-results` and
 fixing their cause.
 
 The Hermes smoke test uses the installed `hermes acp` and Switchyard's
-`https://switchyard.mle.monofuel.dev/v1` endpoint with model `auto-kev`.
+`https://switchyard.mle.monofuel.dev/v1` endpoint with model `local-max`.
 Update system Hermes and install its ACP dependencies before running
 `make integration-test-hermes`. The test checks the live route, writes a proof
 file, and verifies a real scoped `submit_pr` call through Scriptorium's ACP

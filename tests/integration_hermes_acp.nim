@@ -4,7 +4,7 @@ import
 
 const
   SwitchyardBaseUrl = "https://switchyard.mle.monofuel.dev/v1"
-  SwitchyardModel = "auto-kev"
+  SwitchyardModel = "local-max"
   DiscoveryTimeoutMs = 15_000
   HomeSetupTimeoutMs = 600_000
   AgentIdleTimeoutMs = 1_800_000
@@ -23,7 +23,7 @@ proc requireSwitchyard() =
   let catalog = parseJson(response.body)
   for model in catalog["data"]:
     if model["id"].getStr() == SwitchyardModel: return
-  raise newException(ValueError, "Switchyard did not advertise auto-kev")
+  raise newException(ValueError, "Switchyard did not advertise " & SwitchyardModel)
 
 proc runHermesCommand(binary, home: string, args: seq[string], timeoutMs: int) =
   ## Run a bounded native command against the temporary Hermes home.
@@ -59,7 +59,7 @@ suite "system Hermes ACP integration":
   provider: custom
   base_url: https://switchyard.mle.monofuel.dev/v1
   api_key: unused
-  default: auto-kev
+  default: local-max
   context_length: 1048576
 providers:
   custom:
